@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Suryaganthan R cybersecurity portfolio: red team, reconnaissance, CTFs, security research, and tool development.">
+  <meta name="keywords" content="Suryaganthan R, cybersecurity portfolio, red team, penetration testing, reconnaissance, CTF, TryHackMe">
+  <meta name="author" content="Suryaganthan R">
+  <meta property="og:title" content="Suryaganthan R | Red Ops Profile">
+  <meta property="og:description" content="Classified red-team operations dashboard portfolio.">
+  <meta property="og:type" content="website">
+  <title>Suryaganthan R | Red Ops Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__panel">
+      <div class="loader__eyebrow">SECURE BOOT SEQUENCE</div>
+      <h1>INITIALIZING RED OPS PROFILE...</h1>
+      <div class="loader__bar" aria-label="Loading progress">
+        <span id="loaderProgress"></span>
+      </div>
+      <ul class="loader__logs" id="loaderLogs"></ul>
+    </div>
+  </div>
+
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <aside class="sidebar" aria-label="Command center navigation">
+    <div class="brand">
+      <span class="brand__mark">SR</span>
+      <span>
+        <strong>RED OPS</strong>
+        <small>Command Center</small>
+      </span>
+    </div>
+    <nav>
+      <a href="#dashboard" class="nav-link active">Dashboard</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#arsenal" class="nav-link">Arsenal</a>
+      <a href="#missions" class="nav-link">Missions</a>
+      <a href="#repositories" class="nav-link">Repository</a>
+      <a href="#achievements" class="nav-link">Achievements</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#leadership" class="nav-link">Leadership</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="sidebar__status">
+      <span></span>
+      Encrypted Session Active
+    </div>
+  </aside>
+
+  <header class="mobile-bar">
+    <span>RED OPS</span>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+  </header>
+
+  <main id="main" class="shell">
+    <section id="dashboard" class="hero section">
+      <div class="hero__content">
+        <div class="hero-id-card panel">
+          <img src="assets/suryaganthan-profile.jpeg" alt="Portrait of Suryaganthan R">
+          <div>
+            <span>Verified Profile</span>
+            <strong>Suryaganthan R</strong>
+          </div>
+        </div>
+        <p class="kicker">ACCESS GRANTED // CANDIDATE PROFILE</p>
+        <h1>Suryaganthan R</h1>
+        <p class="subtitle">Cybersecurity Student | Red Team Enthusiast | Purple Teamer</p>
+        <p class="typing-line" aria-label="Current specialization"><span id="typingText"></span><span class="cursor"></span></p>
+
+        <div class="hero-stats" aria-label="Profile highlights">
+          <p><strong>195+</strong><span>THM Rooms</span></p>
+          <p><strong>1100+</strong><span>SkillRack</span></p>
+          <p><strong>Top 40</strong><span>XploitX CTF</span></p>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#missions">View Operations</a>
+          <a class="btn btn--ghost" href="#contact">Secure Contact</a>
+          <a class="btn btn--ghost" href="assets/suryaganthan-r-resume.pdf" download>Download CV</a>
+        </div>
+      </div>
+
+      <div class="ops-grid" aria-label="Hacker dashboard">
+        <div class="terminal panel">
+          <div class="window-bar">
+            <span></span><span></span><span></span>
+            <strong>ops-terminal</strong>
+          </div>
+          <div class="terminal__body" id="terminalOutput" tabindex="0" aria-label="Interactive terminal output"></div>
+          <form class="terminal__input" id="terminalForm" aria-label="Terminal command input">
+            <label for="terminalCommand">$</label>
+            <input id="terminalCommand" autocomplete="off" spellcheck="false" aria-label="Type terminal command">
+          </form>
+        </div>
+
+        <div class="radar panel" aria-label="Profile progress radar">
+          <div class="radar__screen">
+            <span class="radar__sweep"></span>
+            <i title="TryHackMe 195+ Rooms"></i>
+            <i title="20+ Badges"></i>
+            <i title="1100+ SkillRack Problems"></i>
+            <i title="XploitX CTF Top 40"></i>
+          </div>
+          <div class="radar__meta">
+            <strong>Profile Radar</strong>
+            <span>THM 195+ rooms // 20+ badges // CTF Top 40</span>
+          </div>
+          <div class="radar__facts" aria-label="Profile radar data">
+            <p><b>THM</b><span>195+ Rooms</span></p>
+            <p><b>Badges</b><span>20+</span></p>
+            <p><b>Practice</b><span>1100+ Problems</span></p>
+            <p><b>CTF</b><span>Top 40</span></p>
+          </div>
+        </div>
+
+        <div class="level panel">
+          <div>
+            <span class="panel-label">Cyber Level System</span>
+            <strong>Level 27</strong>
+          </div>
+          <div class="xp"><span style="--xp: 78%"></span></div>
+          <div class="level__stats">
+            <p><b>Recon Mastery</b><span>88%</span></p>
+            <p><b>Web Security</b><span>72%</span></p>
+            <p><b>Programming</b><span>81%</span></p>
+            <p><b>CTF Experience</b><span>76%</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-heading">
+        <p class="kicker">INTELLIGENCE DOSSIER</p>
+        <h2>About</h2>
+      </div>
+      <div class="dossier panel">
+        <div class="dossier__id">
+          <img class="profile-photo" src="assets/suryaganthan-profile.jpeg" alt="Suryaganthan R">
+          <strong>Suryaganthan R</strong>
+          <span>RED TEAM CANDIDATE</span>
+        </div>
+        <div class="dossier__grid">
+          <p><span>Education</span>Sri Eshwar College of Engineering</p>
+          <p><span>Track</span>Cybersecurity Student</p>
+          <p><span>CGPA</span>8.09</p>
+          <p><span>Location</span>Coimbatore, India</p>
+          <p><span>Interests</span>Red Teaming, Reconnaissance, CTFs, Security Research</p>
+          <p><span>Mission</span>Building penetration testing discipline through labs, tooling, and consistent practice.</p>
+        </div>
+      </div>
+      <div class="intel-strip" aria-label="Focus areas">
+        <span>Penetration Testing</span>
+        <span>Red Teaming</span>
+        <span>Recon Automation</span>
+        <span>Security Research</span>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-heading">
+        <p class="kicker">UNLOCKABLE CAPABILITY TREE</p>
+        <h2>Skills</h2>
+      </div>
+      <div class="skill-tree">
+        <article class="skill-node panel"><span>01</span><h3>Reconnaissance</h3><div class="progress"><i style="--value: 90%"></i></div></article>
+        <article class="skill-node panel"><span>02</span><h3>Web Security</h3><div class="progress"><i style="--value: 74%"></i></div></article>
+        <article class="skill-node panel"><span>03</span><h3>Networking</h3><div class="progress"><i style="--value: 78%"></i></div></article>
+        <article class="skill-node panel"><span>04</span><h3>Programming</h3><div class="progress"><i style="--value: 84%"></i></div></article>
+        <article class="skill-node panel"><span>05</span><h3>Tool Development</h3><div class="progress"><i style="--value: 82%"></i></div></article>
+        <article class="skill-node panel"><span>06</span><h3>Vulnerability Assessment</h3><div class="progress"><i style="--value: 76%"></i></div></article>
+      </div>
+    </section>
+
+    <section id="arsenal" class="section">
+      <div class="section-heading">
+        <p class="kicker">TECHNICAL ARSENAL</p>
+        <h2>Arsenal</h2>
+      </div>
+      <div class="arsenal-grid" id="arsenalGrid"></div>
+    </section>
+
+    <section id="missions" class="section">
+      <div class="section-heading">
+        <p class="kicker">ACTIVE OPERATIONS</p>
+        <h2>Projects</h2>
+      </div>
+      <div class="mission-grid" id="missionGrid"></div>
+    </section>
+
+    <section id="repositories" class="section">
+      <div class="section-heading">
+        <p class="kicker">GITHUB INVENTORY</p>
+        <h2>Repository</h2>
+      </div>
+      <div class="repo-panel panel">
+        <div>
+          <strong id="repoCount">Loading repositories</strong>
+          <span id="repoStatus">Fetching public GitHub repositories...</span>
+        </div>
+        <a id="repoProfileLink" href="https://github.com/suryaganthan" target="_blank" rel="noreferrer">Open GitHub Profile</a>
+      </div>
+      <div class="repo-grid" id="repoGrid" aria-live="polite"></div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="section-heading">
+        <p class="kicker">FIELD UNLOCKS</p>
+        <h2>Achievements</h2>
+      </div>
+      <div class="badge-grid">
+        <span>TryHackMe 195+ Rooms</span>
+        <span>20+ Badges</span>
+        <span>0xC Guru Rank</span>
+        <span>SkillRack 1100+ Problems</span>
+        <span>LeetCode 80+ Problems</span>
+        <span>CodeChef 150+ Problems</span>
+        <span>Hackfest KPRIET First Prize</span>
+        <span>Creatathon Second Place</span>
+        <span>Freshathon Third Place</span>
+        <span>XploitX CTF Top 40</span>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="section-heading">
+        <p class="kicker">ACCESS CARDS</p>
+        <h2>Certifications & Internships</h2>
+      </div>
+      <div class="cert-layout">
+        <div class="access-cards">
+          <article class="access-card panel"><span>CERT</span><strong>Certified in Ethical Hacking</strong></article>
+          <article class="access-card panel"><span>CERT</span><strong>Certified in Cybersecurity for Leadership</strong></article>
+          <article class="access-card panel"><span>CERT</span><strong>Certified in Python</strong></article>
+          <article class="access-card panel"><span>CERT</span><strong>Certified in C and C++</strong></article>
+          <article class="access-card panel"><span>CERT</span><strong>Certified in JavaScript</strong></article>
+          <article class="access-card panel"><span>CERT</span><strong>Certified in Mastering DSA Using C and C++</strong></article>
+          <article class="access-card panel"><span>CERT</span><strong>Certified in Android Bug Bounty</strong></article>
+        </div>
+        <div class="timeline panel">
+          <h3>Internship Timeline</h3>
+          <p><span></span><b>Infoziant</b> Cyber Intern</p>
+          <p><span></span><b>Future Interns</b> Cybersecurity internship exposure</p>
+          <p><span></span><b>ShadowFox</b> Security and development practice</p>
+          <p><span></span><b>Code Alpha</b> Technical project internship</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="section">
+      <div class="section-heading">
+        <p class="kicker">UNIT LEADERSHIP</p>
+        <h2>Leadership</h2>
+      </div>
+      <div class="leadership panel">
+        <div>
+          <strong>GDG-SECE On Campus</strong>
+          <span>Co-Lead - Cybersecurity</span>
+        </div>
+        <div>
+          <strong>WiCys SECE</strong>
+          <span>Technical Lead</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-heading">
+        <p class="kicker">SECURE COMMUNICATION TERMINAL</p>
+        <h2>Contact</h2>
+      </div>
+      <div class="contact panel">
+        <p>Open a secure channel for collaboration, internships, CTF teams, or security research discussions.</p>
+        <div class="contact__line">
+          <span>channel: encrypted</span>
+          <span>response: available</span>
+          <span>focus: cybersecurity</span>
+        </div>
+        <div class="contact__buttons">
+          <a href="https://github.com/suryaganthan" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:suryaganthan@example.com">Email</a>
+          <a href="https://tryhackme.com/" target="_blank" rel="noreferrer">TryHackMe</a>
+          <a href="assets/suryaganthan-r-resume.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built by Suryaganthan R | Defending systems by understanding attackers.
+    </footer>
+  </main>
+
+  <div class="root-toast" id="rootToast" role="status" aria-live="polite">OPERATOR MODE UNLOCKED</div>
+  <script src="script.js"></script>
+</body>
+</html>
