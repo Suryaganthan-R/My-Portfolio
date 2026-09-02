@@ -298,7 +298,10 @@ function renderRepositories(repositories) {
   const status = document.getElementById("repoStatus");
 
   grid.innerHTML = "";
-  const mergedRepositories = mergeFeaturedRepositories(repositories);
+  const blockedRepos = new Set(["future_cs_01", "future_cs_02", "future_cs_03"]);
+  const mergedRepositories = mergeFeaturedRepositories(repositories).filter(
+    (repo) => !blockedRepos.has(repo.name.toLowerCase())
+  );
   count.textContent = `${mergedRepositories.length} Repositories Displayed`;
   status.textContent = `Public GitHub repositories plus requested featured projects`;
 
@@ -478,8 +481,15 @@ function setupMatrixCanvas() {
     drops = Array.from({ length: columns }, () => Math.random() * canvas.height);
   }
 
-  function draw() {
-    ctx.fillStyle = "rgba(5, 5, 5, 0.12)";
+  let lastTime = 0;
+  const interval = 80;
+
+  function draw(timestamp) {
+    requestAnimationFrame(draw);
+    if (timestamp - lastTime < interval) return;
+    lastTime = timestamp;
+
+    ctx.fillStyle = "rgba(5, 5, 5, 0.18)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.font = "14px JetBrains Mono, monospace";
 
@@ -489,12 +499,10 @@ function setupMatrixCanvas() {
       ctx.fillText(char, index * 18, drop);
       drops[index] = drop > canvas.height && Math.random() > 0.975 ? 0 : drop + 18;
     });
-
-    requestAnimationFrame(draw);
   }
 
   resize();
-  draw();
+  requestAnimationFrame(draw);
   window.addEventListener("resize", resize);
 }
 

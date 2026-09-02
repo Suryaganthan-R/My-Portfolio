@@ -82,7 +82,7 @@ input {
 
 #matrixCanvas {
   z-index: -3;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
 .noise {
@@ -131,8 +131,7 @@ input {
 }
 
 .loader__bar,
-.xp,
-.progress {
+.xp {
   height: 0.7rem;
   overflow: hidden;
   border: 1px solid rgba(0, 255, 157, 0.28);
@@ -140,8 +139,7 @@ input {
 }
 
 .loader__bar span,
-.xp span,
-.progress i {
+.xp span {
   display: block;
   width: 0;
   height: 100%;
@@ -689,7 +687,7 @@ nav {
 
 .intel-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -730,9 +728,31 @@ nav {
   margin: 0.8rem 0 1rem;
 }
 
-.progress i {
-  width: var(--value);
-  animation: grow 1.4s ease both;
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tags em {
+  font-style: normal;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(0, 255, 157, 0.22);
+  color: var(--green);
+  background: rgba(0, 255, 157, 0.05);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  opacity: 0;
+  animation: tagAppear 0.4s ease forwards;
+}
+
+.skill-node.visible .skill-tags em:nth-child(1) { animation-delay: 0.1s; }
+.skill-node.visible .skill-tags em:nth-child(2) { animation-delay: 0.25s; }
+.skill-node.visible .skill-tags em:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes tagAppear {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .cyber-card {
@@ -1019,10 +1039,6 @@ body.root-mode .nav-link.active {
 
 @keyframes sweep {
   to { transform: rotate(360deg); }
-}
-
-@keyframes grow {
-  from { width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
