@@ -14,19 +14,19 @@ const typingRoles = [
   "SOC & Red Team Aspirant"
 ];
 
-const GITHUB_USERNAME = "suryaganthan";
+const GITHUB_USERNAME = "Surya-RedOps";
 
 const featuredRepositories = [
   {
     name: "ShadowTrap",
-    html_url: "https://github.com/suryaganthan/ShadowTrap",
+    html_url: "https://github.com/Surya-RedOps/ShadowTrap",
     description: "Honeypot project for observing suspicious interaction patterns in a controlled lab setup.",
     language: "Python",
     featured: true
   },
   {
     name: "BadUSB",
-    html_url: "https://github.com/suryaganthan/BadUSB",
+    html_url: "https://github.com/Surya-RedOps/BadUSB",
     description: "BadUSB project built using Raspberry Pi Zero 2W for controlled HID payload testing and security learning.",
     language: "Python",
     featured: true
