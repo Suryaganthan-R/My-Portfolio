@@ -1,4 +1,4 @@
-/* thango.exe — UI behaviour. Vanilla JS only (GitHub Pages friendly, zero build step). */
+/* surya.exe — UI behaviour. Vanilla JS only (GitHub Pages friendly, zero build step). */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -11,11 +11,11 @@
   const root = document.documentElement;
   window.setTheme = t => {
     root.dataset.theme = t;
-    try { localStorage.setItem('thango-theme', t); } catch (e) {}
+    try { localStorage.setItem('surya-theme', t); } catch (e) {}
     $$('.theme-opts button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
     window.dispatchEvent(new Event('themechange'));
   };
-  try { const s = localStorage.getItem('thango-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+  try { const s = localStorage.getItem('surya-theme'); if (s) root.dataset.theme = s; } catch (e) {}
   $$('.theme-opts button').forEach(b => b.classList.toggle('on', b.dataset.t === root.dataset.theme));
   window.dispatchEvent(new Event('themechange'));
   $('#themeBtn').addEventListener('click', () => $('#themeDock').classList.toggle('open'));
@@ -28,11 +28,11 @@
   function endBoot() {
     if (bootDone) return; bootDone = true;
     boot.classList.add('done'); document.body.classList.remove('booting');
-    try { sessionStorage.setItem('thango-booted', '1'); } catch (e) {}
+    try { sessionStorage.setItem('surya-booted', '1'); } catch (e) {}
     startHero();
   }
   async function runBoot() {
-    const seen = (() => { try { return sessionStorage.getItem('thango-booted'); } catch (e) { return false; } })();
+    const seen = (() => { try { return sessionStorage.getItem('surya-booted'); } catch (e) { return false; } })();
     if (reduce || seen) { endBoot(); return; }
     const lines = [
       ['[ ok ]', 'mounting /dev/portfolio'],
@@ -142,7 +142,7 @@
   async function typeMini() {
     const el = $('#miniTermBody');
     const seq = [
-      ['whoami', 'thango'],
+      ['whoami', 'surya'],
       ['domain', 'Cybersecurity | OSINT | CTF | Dev'],
       ['status', 'Learning... Building... Securing...'],
     ];

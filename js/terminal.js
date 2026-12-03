@@ -28,7 +28,7 @@
       '  clear         clear the screen',
       L('tip: ↑/↓ history · Tab autocomplete · press ` anywhere to focus', 'd'),
     ],
-    whoami: () => ['Suryaganthan R (a.k.a. thango)', 'B.E. CSE (Cyber Security) @ Sri Eshwar College of Engineering, Coimbatore', 'I break • build • secure systems.'],
+    whoami: () => ['Suryaganthan R (Surya)', 'B.E. CSE (Cyber Security) @ Sri Eshwar College of Engineering, Coimbatore', 'I break • build • secure systems.'],
     about: () => ['Cybersecurity student focused on web application security, OSINT, digital forensics, SOC work and red-team tooling.', 'Interned at the Cybercrime Police and Infoziant; built Ciphera, ShadowTrap, BadUSB and Anonymous Hyena.'],
     edu: () => [
       L('2024–2028', 'c') + '  B.E. CSE (CYS), Sri Eshwar College of Engineering — CGPA 7.77 (IV Sem)',
@@ -87,7 +87,7 @@
     ],
     resume: () => { setTimeout(() => { const a = document.createElement('a'); a.href = 'assets/Suryaganthan_R_Resume.pdf'; a.download = ''; a.click(); }, 300); return ['Downloading Suryaganthan_R_Resume.pdf ...']; },
     neofetch: () => [
-      L('  thango@astra', 'h'),
+      L('  surya@astra', 'h'),
       L('  ─────────────', 'd'),
       L('  Role    ', 'c') + 'Cybersecurity student & builder',
       L('  School  ', 'c') + 'Sri Eshwar College of Engineering',
@@ -100,9 +100,9 @@
     'cat readme.md': () => ['Welcome. Try: help'],
     'cat README.md': () => ['Welcome. Try: help'],
     date: () => [new Date().toString()],
-    pwd: () => ['/home/thango'],
+    pwd: () => ['/home/surya'],
     echo: a => [esc(a.join(' '))],
-    sudo: () => [L('thango is not in the sudoers file. This incident will be reported.', 'h')],
+    sudo: () => [L('surya is not in the sudoers file. This incident will be reported.', 'h')],
     'rm -rf /': () => [L('nice try 😄 — read-only filesystem.', 'h')],
     theme: a => {
       const ok = ['rose', 'mint', 'sky', 'lavender', 'peach'];
@@ -119,7 +119,7 @@
 
   function run(raw) {
     const line = raw.trim();
-    print(L('thango@astra:~$ ', 'p') + esc(raw));
+    print(L('surya@astra:~$ ', 'p') + esc(raw));
     if (!line) return;
     hist.push(line); hi = hist.length;
     const [c, ...args] = line.split(/\s+/);
@@ -150,5 +150,5 @@
     }
   });
 
-  print(L('thango.exe shell v1.0 — type ', 'd') + L('help', 'h') + L(' to list commands.', 'd'));
+  print(L('surya.exe shell v1.0 — type ', 'd') + L('help', 'h') + L(' to list commands.', 'd'));
 })();
