@@ -1,307 +1,433 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="rose">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Suryaganthan R cybersecurity portfolio: red team, reconnaissance, CTFs, security research, and tool development.">
-  <meta name="keywords" content="Suryaganthan R, cybersecurity portfolio, red team, penetration testing, reconnaissance, CTF, TryHackMe">
-  <meta name="author" content="Suryaganthan R">
-  <meta property="og:title" content="Suryaganthan R | Red Ops Profile">
-  <meta property="og:description" content="Classified red-team operations dashboard portfolio.">
-  <meta property="og:type" content="website">
-  <title>Suryaganthan R | Red Ops Profile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suryaganthan R — thango.exe | Cybersecurity Portfolio</title>
+  <meta name="description" content="Suryaganthan R (Thango) — B.E. CSE (Cybersecurity) student at Sri Eshwar College of Engineering. Web security, OSINT, digital forensics, SOC, red team tooling and CTF." />
+  <meta name="keywords" content="Suryaganthan R, Thango, cybersecurity, penetration testing, OSINT, digital forensics, CTF, TryHackMe, SOC, red team, Coimbatore" />
+  <meta name="theme-color" content="#14151a" />
+  <meta property="og:title" content="Suryaganthan R — Cybersecurity Portfolio" />
+  <meta property="og:description" content="I break • build • secure systems." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151a'/%3E%3Cpath d='M16 22l14 10-14 10' fill='none' stroke='%23f4a6b7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h16' stroke='%23a8e6cf' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader__panel">
-      <div class="loader__eyebrow">SECURE BOOT SEQUENCE</div>
-      <h1>INITIALIZING RED OPS PROFILE...</h1>
-      <div class="loader__bar" aria-label="Loading progress">
-        <span id="loaderProgress"></span>
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ BOOT LOADER ============ -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-box hud">
+    <div class="boot-head"><span class="dot"></span> thango.exe <em>// secure boot</em></div>
+    <pre id="boot-log"></pre>
+    <div class="boot-bar"><i id="boot-fill"></i></div>
+    <button id="boot-skip" type="button">[ skip ]</button>
+  </div>
+</div>
+
+<!-- ============ BACKGROUND LAYERS ============ -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="bg-grain" aria-hidden="true"></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand" aria-label="thango.exe home"><span class="prompt">&gt;_</span> <span class="brand-name" data-scramble>thango<b>.exe</b></span></a>
+  <nav class="links" id="links" aria-label="Primary">
+    <a href="#home" class="active"><span>[01]</span> Home</a>
+    <a href="#about"><span>[02]</span> About</a>
+    <a href="#arsenal"><span>[03]</span> Arsenal</a>
+    <a href="#experience"><span>[04]</span> Experience</a>
+    <a href="#projects"><span>[05]</span> Projects</a>
+    <a href="#ctf"><span>[06]</span> CTF</a>
+    <a href="#credentials"><span>[07]</span> Credentials</a>
+    <a href="#contact"><span>[08]</span> Contact</a>
+  </nav>
+  <div class="nav-right">
+    <div class="status"><i class="pulse"></i> SECURE // ONLINE</div>
+    <div class="clock" id="clock">--</div>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+</header>
+
+<!-- theme switcher -->
+<div class="theme-dock" id="themeDock">
+  <button class="theme-btn" id="themeBtn" aria-label="Change accent colour" title="Accent colour"><svg class="i"><use href="#i-palette"/></svg></button>
+  <div class="theme-opts">
+    <button data-t="rose" style="--c:#f4a6b7" aria-label="Rose"></button>
+    <button data-t="mint" style="--c:#a8e6cf" aria-label="Mint"></button>
+    <button data-t="sky" style="--c:#9ccfee" aria-label="Sky"></button>
+    <button data-t="lavender" style="--c:#c3b1f0" aria-label="Lavender"></button>
+    <button data-t="peach" style="--c:#f7c8a0" aria-label="Peach"></button>
+  </div>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" data-section>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="eyebrow">// CYBERSECURITY STUDENT &amp; BUILDER</p>
+      <h1 class="hero-title">Hi, I’m <span class="accent glitch" data-text="Thango">Thango</span><span class="caret">_</span></h1>
+      <p class="hero-real">Suryaganthan R <span>· a.k.a. thango</span></p>
+      <p class="hero-tag"><span class="bar"></span><span class="w1" id="w-break">break</span> <i>•</i> <span class="w2">build</span> <i>•</i> <span class="w3">secure</span> systems.</p>
+      <p class="hero-desc">
+        B.E. CSE (Cybersecurity) student at <b>Sri Eshwar College of Engineering</b>, Coimbatore. Cybersecurity intern at the <b>Cybercrime Police</b> (OSINT, digital forensics, incident response), builder of the <b>Ciphera</b> CTF platform, and a <b>TryHackMe Top 1%</b> learner focused on web application security, SOC work and red-team tooling.
+      </p>
+      <div class="cta">
+        <a href="#projects" class="btn primary magnetic"><svg class="i"><use href="#i-terminal"/></svg> View Projects <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a href="assets/Suryaganthan_R_Resume.pdf" download class="btn ghost magnetic"><svg class="i"><use href="#i-terminal"/></svg> Download Resume <svg class="i"><use href="#i-download"/></svg></a>
       </div>
-      <ul class="loader__logs" id="loaderLogs"></ul>
+      <div class="socials">
+        <a href="https://github.com/Suryaganthan-R" target="_blank" rel="noopener" aria-label="GitHub" class="magnetic"><svg class="i"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/suryaganthan" target="_blank" rel="noopener" aria-label="LinkedIn" class="magnetic"><svg class="i"><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:suryaganthan.r2024csecs@sece.ac.in" aria-label="Email" class="magnetic"><svg class="i"><use href="#i-mail"/></svg></a>
+        <a href="tel:+916381926572" aria-label="Phone" class="magnetic"><svg class="i"><use href="#i-phone"/></svg></a>
+        <a href="#terminal" aria-label="Open terminal" class="magnetic"><svg class="i"><use href="#i-terminal"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="globe-wrap">
+        <canvas id="globe" aria-label="Interactive rotating globe visual"></canvas>
+        <div class="globe-label tl">NODE // COIMBATORE, IN</div>
+        <div class="globe-label br">SIMULATED TRAFFIC</div>
+      </div>
+      <div class="mini-term hud" id="miniTerm">
+        <div class="mt-head"><i class="dot"></i> thango@astra: ~ <span class="wc"><b></b><b></b><b></b></span></div>
+        <div class="mt-body" id="miniTermBody"></div>
+      </div>
+      <div class="feed hud">
+        <div class="feed-head">ACTIVITY FEED <em>[LIVE]</em> <svg class="spark" viewBox="0 0 80 18" preserveAspectRatio="none"><polyline id="spark" points="" /></svg></div>
+        <ul id="feedList"></ul>
+      </div>
     </div>
   </div>
 
-  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
-  <div class="noise" aria-hidden="true"></div>
+  <!-- stats -->
+  <div class="stats hud" id="stats">
+    <div class="stat"><svg class="i"><use href="#i-shield"/></svg><div><small>TryHackMe</small><b>Top <span data-count="1">1</span>%</b></div></div>
+    <div class="stat"><svg class="i"><use href="#i-code"/></svg><div><small>SkillRack Problems</small><b><span data-count="1100">0</span>+</b></div></div>
+    <div class="stat"><svg class="i"><use href="#i-bug"/></svg><div><small>LetsDefend Alerts</small><b><span data-count="30">0</span>+</b></div></div>
+    <div class="stat"><svg class="i"><use href="#i-trophy"/></svg><div><small>LeetCode Problems</small><b><span data-count="100">0</span>+</b></div></div>
+    <div class="stat"><svg class="i"><use href="#i-brief"/></svg><div><small>Internships</small><b><span data-count="2">0</span></b></div></div>
+    <div class="stat"><svg class="i"><use href="#i-star"/></svg><div><small>CGPA (IV Sem)</small><b><span data-count="7.77" data-dec="2">0</span></b></div></div>
+  </div>
 
-  <aside class="sidebar" aria-label="Command center navigation">
-    <div class="brand">
-      <span class="brand__mark">SR</span>
-      <span>
-        <strong>RED OPS</strong>
-        <small>Command Center</small>
-      </span>
+  <!-- quick cards -->
+  <div class="quick">
+    <a href="#about" class="qcard hud tilt"><svg class="i"><use href="#i-user"/></svg><h3>About Me</h3><p>Education, journey and goals.</p><svg class="i go"><use href="#i-arrow"/></svg></a>
+    <a href="#arsenal" class="qcard hud tilt"><svg class="i"><use href="#i-code"/></svg><h3>Skills</h3><p>Tools, languages and security stack.</p><svg class="i go"><use href="#i-arrow"/></svg></a>
+    <a href="#projects" class="qcard hud tilt"><svg class="i"><use href="#i-box"/></svg><h3>Projects</h3><p>Honeypots, BadUSB, platforms.</p><svg class="i go"><use href="#i-arrow"/></svg></a>
+    <a href="#ctf" class="qcard hud tilt"><svg class="i"><use href="#i-flag"/></svg><h3>CTF &amp; Labs</h3><p>Competitions and practice platforms.</p><svg class="i go"><use href="#i-arrow"/></svg></a>
+    <a href="#credentials" class="qcard hud tilt"><svg class="i"><use href="#i-award"/></svg><h3>Achievements</h3><p>Leadership, awards, certifications.</p><svg class="i go"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- focus ticker -->
+<div class="ticker" aria-label="Focus areas">
+  <div class="ticker-label">// FOCUS AREAS <span>&raquo;</span></div>
+  <div class="ticker-track"><div class="ticker-move" id="tickerMove"></div></div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" data-section>
+  <div class="sec-head reveal"><span class="idx">[02]</span><h2 data-scramble>About Me</h2><i class="line"></i></div>
+  <div class="about-grid">
+    <div class="portrait reveal">
+      <div class="p-frame hud tilt" data-tilt-strength="8">
+        <img src="assets/profile.jpg" alt="Portrait of Suryaganthan R" loading="lazy" />
+        <div class="scan"></div>
+        <div class="p-tag">ID // SURYAGANTHAN R</div>
+      </div>
+      <div class="p-meta">
+        <div><small>HANDLE</small><b>thango</b></div>
+        <div><small>BASE</small><b>Coimbatore, IN</b></div>
+        <div><small>CLASS OF</small><b>2028</b></div>
+      </div>
     </div>
-    <nav>
-      <a href="#dashboard" class="nav-link active">Dashboard</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#arsenal" class="nav-link">Arsenal</a>
-      <a href="#missions" class="nav-link">Missions</a>
-      <a href="#repositories" class="nav-link">Repository</a>
-      <a href="#achievements" class="nav-link">Achievements</a>
-      <a href="#certifications" class="nav-link">Certifications</a>
-      <a href="#leadership" class="nav-link">Leadership</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
-    <div class="sidebar__status">
-      <span></span>
-      Encrypted Session Active
+
+    <div class="about-copy">
+      <div class="about-text reveal">
+        <p>I’m <b>Suryaganthan R</b>, a B.E. Computer Science &amp; Engineering (Cyber Security) student at <b>Sri Eshwar College of Engineering</b>. I like understanding how systems fail, so I can build the defences — web application testing, OSINT, digital forensics, SOC monitoring and hands-on red-team tooling.</p>
+        <p>Beyond coursework I’ve interned with the <b>Cybercrime Police</b> and at <b>Infoziant</b>, built a CTF platform (<b>Ciphera</b>), a network honeypot (<b>ShadowTrap</b>) and a Raspberry Pi <b>BadUSB</b> platform, and I lead cybersecurity communities on campus as <b>GDG On Campus Co-Organizer</b> and <b>WiCyS Technical Lead</b>.</p>
+        <div class="chips-row">
+          <span class="tag">Web App Security</span><span class="tag">OSINT</span><span class="tag">Digital Forensics</span><span class="tag">SIEM</span><span class="tag">Incident Response</span><span class="tag">Malware Analysis</span>
+        </div>
+      </div>
+
+      <div class="edu reveal">
+        <h3><svg class="i"><use href="#i-cap"/></svg> Education</h3>
+        <div class="edu-list">
+          <div class="edu-item hud tilt">
+            <img src="assets/sece-logo.png" alt="Sri Eshwar College of Engineering logo" class="edu-logo" loading="lazy" />
+            <div class="edu-main">
+              <b>Sri Eshwar College of Engineering, Coimbatore</b>
+              <span>B.E. CSE (Cyber Security) · UG</span>
+              <div class="edu-bar"><i style="--w:77.7%"></i></div>
+            </div>
+            <div class="edu-side"><em>2024 – 2028</em><strong>CGPA 7.77</strong><small>(IV Sem)</small></div>
+          </div>
+          <div class="edu-item hud tilt">
+            <div class="edu-ico"><svg class="i"><use href="#i-cap"/></svg></div>
+            <div class="edu-main"><b>Sri Chaitanya Techno School</b><span>HSC</span><div class="edu-bar"><i style="--w:71.6%"></i></div></div>
+            <div class="edu-side"><em>2023 – 2024</em><strong>71.60%</strong></div>
+          </div>
+          <div class="edu-item hud tilt">
+            <div class="edu-ico"><svg class="i"><use href="#i-cap"/></svg></div>
+            <div class="edu-main"><b>Sri Chaitanya Techno School</b><span>SSLC</span><div class="edu-bar"><i style="--w:76.8%"></i></div></div>
+            <div class="edu-side"><em>2021 – 2022</em><strong>76.80%</strong></div>
+          </div>
+        </div>
+      </div>
     </div>
-  </aside>
+  </div>
+</section>
 
-  <header class="mobile-bar">
-    <span>RED OPS</span>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
-  </header>
+<!-- ============ ARSENAL ============ -->
+<section id="arsenal" data-section>
+  <div class="sec-head reveal"><span class="idx">[03]</span><h2 data-scramble>Arsenal</h2><i class="line"></i><p>Hover a tag to light up related tools.</p></div>
+  <div class="arsenal">
+    <article class="panel hud tilt reveal" data-g="sec">
+      <h3><svg class="i"><use href="#i-shield"/></svg> Security Tools</h3>
+      <div class="tags"><span class="tag" data-k="net web">Wireshark</span><span class="tag" data-k="net web">Nmap</span><span class="tag" data-k="web">Burp Suite</span><span class="tag" data-k="exploit">Metasploit</span><span class="tag" data-k="siem">Wazuh</span><span class="tag" data-k="siem">Splunk (Fundamentals)</span><span class="tag" data-k="mal">VirusTotal</span></div>
+    </article>
+    <article class="panel hud tilt reveal" data-g="prog">
+      <h3><svg class="i"><use href="#i-code"/></svg> Programming &amp; Scripting</h3>
+      <div class="tags"><span class="tag" data-k="auto">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag" data-k="web">HTML</span><span class="tag" data-k="web">CSS</span></div>
+    </article>
+    <article class="panel hud tilt reveal" data-g="cy">
+      <h3><svg class="i"><use href="#i-lock"/></svg> Cybersecurity</h3>
+      <div class="tags"><span class="tag" data-k="web">Web Application Security</span><span class="tag" data-k="siem">SIEM</span><span class="tag" data-k="mal">Malware Analysis</span><span class="tag" data-k="osint">OSINT</span><span class="tag" data-k="osint mal">Digital Forensics</span><span class="tag" data-k="siem net">Incident Response</span><span class="tag" data-k="net">Network Security</span></div>
+    </article>
+    <article class="panel hud tilt reveal" data-g="fw">
+      <h3><svg class="i"><use href="#i-network"/></svg> Frameworks &amp; Technologies</h3>
+      <div class="tags"><span class="tag" data-k="exploit">Metasploit</span><span class="tag" data-k="threat">STRIDE</span><span class="tag" data-k="auto">Flask</span><span class="tag">Linux</span></div>
+    </article>
+    <article class="panel hud tilt reveal" data-g="db">
+      <h3><svg class="i"><use href="#i-box"/></svg> Databases</h3>
+      <div class="tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span></div>
+    </article>
+    <article class="panel hud tilt reveal" data-g="dev">
+      <h3><svg class="i"><use href="#i-terminal"/></svg> Developer Tools</h3>
+      <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Jupyter Notebook</span></div>
+    </article>
+  </div>
+</section>
 
-  <main id="main" class="shell">
-    <section id="dashboard" class="hero section">
-      <div class="hero__content">
-        <div class="hero-id-card panel">
-          <img src="assets/suryaganthan-profile.jpeg" alt="Portrait of Suryaganthan R">
-          <div>
-            <span>Verified Profile</span>
-            <strong>Suryaganthan R</strong>
-          </div>
-        </div>
-        <p class="kicker">ACCESS GRANTED // CANDIDATE PROFILE</p>
-        <h1>Suryaganthan R</h1>
-        <p class="subtitle">Cybersecurity Student | Red Team Enthusiast | Purple Teamer</p>
-        <p class="typing-line" aria-label="Current specialization"><span id="typingText"></span><span class="cursor"></span></p>
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" data-section>
+  <div class="sec-head reveal"><span class="idx">[04]</span><h2 data-scramble>Experience</h2><i class="line"></i></div>
+  <div class="timeline">
+    <article class="t-item reveal">
+      <div class="t-dot"></div>
+      <div class="t-card hud tilt">
+        <header><div><h3>Cybersecurity Intern</h3><b>Cybercrime Police</b></div><span class="date">JUL 2026</span></header>
+        <ul>
+          <li>Conducted web application security testing and vulnerability assessments, identifying common security weaknesses and potential attack vectors.</li>
+          <li>Assisted with OSINT and digital forensics activities — gathering, analysing and correlating information from multiple sources.</li>
+          <li>Gained practical exposure to network security and incident response, including investigation and analysis of security-related incidents.</li>
+        </ul>
+        <div class="tags"><span class="tag">Digital Forensics</span><span class="tag">OSINT</span><span class="tag">Network Security</span><span class="tag">Incident Response</span></div>
+      </div>
+    </article>
+    <article class="t-item reveal">
+      <div class="t-dot"></div>
+      <div class="t-card hud tilt">
+        <header><div><h3>Cybersecurity Intern</h3><b>Infoziant</b></div><span class="date">DEC 2025</span></header>
+        <ul>
+          <li>Developed <b>Ciphera</b>, a Capture The Flag (CTF) platform, implementing web-based challenges and infrastructure for cybersecurity training.</li>
+          <li>Designed and created OSINT-based cybersecurity challenges to test reconnaissance, information gathering and investigative skills.</li>
+          <li>Worked with Python, Flask, Linux, Git/GitHub and web security concepts throughout development and deployment.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">OSINT</span><span class="tag">CTF Development</span><span class="tag">Linux</span><span class="tag">Web Security</span><span class="tag">Git/GitHub</span></div>
+      </div>
+    </article>
+  </div>
+</section>
 
-        <div class="hero-stats" aria-label="Profile highlights">
-          <p><strong>195+</strong><span>THM Rooms</span></p>
-          <p><strong>1100+</strong><span>SkillRack</span></p>
-          <p><strong>Top 40</strong><span>XploitX CTF</span></p>
-        </div>
+<!-- ============ PROJECTS ============ -->
+<section id="projects" data-section>
+  <div class="sec-head reveal"><span class="idx">[05]</span><h2 data-scramble>Projects</h2><i class="line"></i></div>
+  <div class="filters reveal" id="projFilters">
+    <button class="chip active" data-f="all">All</button>
+    <button class="chip" data-f="offensive">Offensive</button>
+    <button class="chip" data-f="defensive">Defensive</button>
+    <button class="chip" data-f="platform">Platforms</button>
+  </div>
+  <div class="projects" id="projGrid">
+    <article class="proj hud tilt reveal" data-cat="platform">
+      <div class="p-top"><span class="p-ico"><svg class="i"><use href="#i-box"/></svg></span><span class="date">JAN 2026</span></div>
+      <h3>Anonymous Hyena</h3>
+      <p>A centralized cybersecurity suite integrating multiple security tools and student-built projects into a unified platform. Implemented role-based access, GitHub integration and contribution workflows to streamline secure project collaboration and management.</p>
+      <div class="tags"><span class="tag">Role-Based Access</span><span class="tag">GitHub Integration</span><span class="tag">Contribution Workflows</span></div>
+      <a class="p-link" href="https://github.com/Suryaganthan-R/Anonymous-Hyena" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> View on GitHub <svg class="i"><use href="#i-ext"/></svg></a>
+    </article>
+    <article class="proj hud tilt reveal" data-cat="offensive">
+      <div class="p-top"><span class="p-ico"><svg class="i"><use href="#i-terminal"/></svg></span><span class="date">MAY 2026</span></div>
+      <h3>BadUSB HID Injection Platform</h3>
+      <p>A Raspberry Pi Zero 2 W-based BadUSB tool using Linux USB Gadget (ConfigFS) to emulate a USB HID keyboard and execute automated Ducky Script payloads — for authorized penetration testing, Red Team exercises and CTF environments.</p>
+      <div class="tags"><span class="tag">Raspberry Pi Zero 2 W</span><span class="tag">USB Gadget / ConfigFS</span><span class="tag">HID</span><span class="tag">Ducky Script</span></div>
+      <a class="p-link" href="https://github.com/Suryaganthan-R/BadUsb" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> View on GitHub <svg class="i"><use href="#i-ext"/></svg></a>
+    </article>
+    <article class="proj hud tilt reveal" data-cat="defensive">
+      <div class="p-top"><span class="p-ico"><svg class="i"><use href="#i-shield"/></svg></span><span class="date">NOV 2025</span></div>
+      <h3>ShadowTrap — Network Honeypot Monitoring</h3>
+      <p>A honeypot environment that monitors and analyses incoming and outgoing network traffic, enabling detection of suspicious activity and attacker behaviour. Implemented traffic logging and monitoring mechanisms to study intrusion attempts and improve defensive strategies.</p>
+      <div class="tags"><span class="tag">Honeypot</span><span class="tag">Traffic Logging</span><span class="tag">Network Monitoring</span></div>
+      <a class="p-link" href="https://github.com/Suryaganthan-R/ShadowTrap" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> View on GitHub <svg class="i"><use href="#i-ext"/></svg></a>
+    </article>
+    <article class="proj hud tilt reveal" data-cat="platform">
+      <div class="p-top"><span class="p-ico"><svg class="i"><use href="#i-flag"/></svg></span><span class="date">DEC 2025 · INFOZIANT</span></div>
+      <h3>Ciphera — CTF Platform</h3>
+      <p>Built during my Infoziant internship: a Capture The Flag platform with web-based challenges and infrastructure for cybersecurity training, plus OSINT-based challenges testing reconnaissance, information gathering and investigative skills.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">OSINT</span><span class="tag">Linux</span></div>
+      <span class="p-link muted"><svg class="i"><use href="#i-lock"/></svg> Internship project</span>
+    </article>
+  </div>
+</section>
 
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#missions">View Operations</a>
-          <a class="btn btn--ghost" href="#contact">Secure Contact</a>
-          <a class="btn btn--ghost" href="assets/suryaganthan-r-resume.pdf" download>Download CV</a>
-        </div>
-      </div>
+<!-- ============ CTF ============ -->
+<section id="ctf" data-section>
+  <div class="sec-head reveal"><span class="idx">[06]</span><h2 data-scramble>CTF &amp; Labs</h2><i class="line"></i></div>
+  <div class="ctf-grid">
+    <article class="ctf-hero hud tilt reveal">
+      <div class="flag-ico"><svg class="i"><use href="#i-trophy"/></svg></div>
+      <small>COMPETITION // 2026</small>
+      <h3>AXIOS CTF</h3>
+      <div class="big">Top 10</div>
+      <p>PSG, Coimbatore</p>
+      <div class="rank-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i></div>
+    </article>
+    <div class="plat-grid">
+      <article class="plat hud tilt reveal"><small>TRYHACKME</small><b>Top 1%</b><p>Global ranking · Web Fundamentals certificate (2025)</p><div class="beam"></div></article>
+      <article class="plat hud tilt reveal"><small>LETSDEFEND</small><b>30+ Alerts</b><p>Investigated in the SOC simulator · SOC Analyst Learning Path (2026)</p><div class="beam"></div></article>
+      <article class="plat hud tilt reveal"><small>SKILLRACK</small><b>1100+ Problems</b><p>Consistent problem-solving practice</p><div class="beam"></div></article>
+      <article class="plat hud tilt reveal"><small>LEETCODE</small><b>100+ Problems</b><p>Data structures &amp; algorithms</p><div class="beam"></div></article>
+    </div>
+  </div>
+  <div class="ctf-note reveal hud"><svg class="i"><use href="#i-flag"/></svg><p><b>Builder side of CTF:</b> I also design them — Ciphera is a CTF platform I developed at Infoziant, and I authored its OSINT-based challenges.</p></div>
+</section>
 
-      <div class="ops-grid" aria-label="Hacker dashboard">
-        <div class="terminal panel">
-          <div class="window-bar">
-            <span></span><span></span><span></span>
-            <strong>ops-terminal</strong>
-          </div>
-          <div class="terminal__body" id="terminalOutput" tabindex="0" aria-label="Interactive terminal output"></div>
-          <form class="terminal__input" id="terminalForm" aria-label="Terminal command input">
-            <label for="terminalCommand">$</label>
-            <input id="terminalCommand" autocomplete="off" spellcheck="false" aria-label="Type terminal command">
-          </form>
-        </div>
+<!-- ============ CREDENTIALS ============ -->
+<section id="credentials" data-section>
+  <div class="sec-head reveal"><span class="idx">[07]</span><h2 data-scramble>Credentials</h2><i class="line"></i></div>
+  <div class="cred-grid">
+    <div class="ach reveal">
+      <h3><svg class="i"><use href="#i-award"/></svg> Achievements &amp; Leadership</h3>
+      <ul class="ach-list">
+        <li class="hud tilt"><span class="y">2025 – 2026</span><div><b>GDG On Campus SECE</b><small>Co-Organizer (Cybersecurity)</small></div></li>
+        <li class="hud tilt"><span class="y">2025 – 2026</span><div><b>WiCyS</b><small>Technical Lead, SECE</small></div></li>
+        <li class="hud tilt"><span class="y">2026</span><div><b>Sri Eshwar Blue House</b><small>Captain</small></div></li>
+        <li class="hud tilt"><span class="y">2026</span><div><b>AXIOS CTF</b><small>Top 10 · PSG, Coimbatore</small></div></li>
+        <li class="hud tilt"><span class="y">2025</span><div><b>Creathon &amp; Freshathon</b><small>1st Place · SECE</small></div></li>
+      </ul>
+    </div>
+    <div class="certs reveal">
+      <h3><svg class="i"><use href="#i-shield"/></svg> Certifications</h3>
+      <div class="cert-list">
+        <div class="cert hud tilt ongoing"><div><b>Certified Ethical Hacker (CEH)</b><small>EC-Council</small></div><span class="badge">ONGOING · 2026</span></div>
+        <div class="cert hud tilt ongoing"><div><b>CompTIA Security+</b><small>CompTIA</small></div><span class="badge">ONGOING · 2026</span></div>
+        <div class="cert hud tilt"><div><b>Network Defense Essentials</b><small>EC-Council</small></div><span class="badge">2026</span></div>
+        <div class="cert hud tilt"><div><b>Certified Red Team Analyst (CRTA)</b><small>CyberWarfare Labs</small></div><span class="badge">2026</span></div>
+        <div class="cert hud tilt"><div><b>SOC Analyst Learning Path</b><small>LetsDefend</small></div><span class="badge">2026</span></div>
+        <div class="cert hud tilt"><div><b>Web Fundamentals</b><small>TryHackMe</small></div><span class="badge">2025</span></div>
+        <div class="cert hud tilt"><div><b>Python (Zero to Hero)</b><small>Udemy</small></div><span class="badge">2025</span></div>
+        <div class="cert hud tilt"><div><b>Mastering Data Structures using C and C++</b><small>IIT Bombay</small></div><span class="badge">2025</span></div>
+        <div class="cert hud tilt"><div><b>JavaScript OOPs</b><small>Udemy</small></div><span class="badge">2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div class="radar panel" aria-label="Profile progress radar">
-          <div class="radar__screen">
-            <span class="radar__sweep"></span>
-            <i title="TryHackMe 195+ Rooms"></i>
-            <i title="20+ Badges"></i>
-            <i title="1100+ SkillRack Problems"></i>
-            <i title="XploitX CTF Top 40"></i>
-          </div>
-          <div class="radar__meta">
-            <strong>Profile Radar</strong>
-            <span>THM 195+ rooms // 20+ badges // CTF Top 40</span>
-          </div>
-          <div class="radar__facts" aria-label="Profile radar data">
-            <p><b>THM</b><span>195+ Rooms</span></p>
-            <p><b>Badges</b><span>20+</span></p>
-            <p><b>Practice</b><span>1100+ Problems</span></p>
-            <p><b>CTF</b><span>Top 40</span></p>
-          </div>
-        </div>
+<!-- ============ TERMINAL ============ -->
+<section id="terminal" data-section>
+  <div class="sec-head reveal"><span class="idx">[>_]</span><h2 data-scramble>Interactive Shell</h2><i class="line"></i><p>Type <code>help</code>. Everything here is from my resume.</p></div>
+  <div class="term hud reveal" id="term">
+    <div class="mt-head"><i class="dot"></i> thango@astra: ~ <span class="wc"><b></b><b></b><b></b></span></div>
+    <div class="term-body" id="termBody" aria-live="polite"></div>
+    <form class="term-input" id="termForm" autocomplete="off">
+      <span class="ps">thango@astra:~$</span>
+      <input id="termInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+    </form>
+    <div class="term-hints"><button type="button" data-cmd="help">help</button><button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="certs">certs</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="neofetch">neofetch</button></div>
+  </div>
+</section>
 
-        <div class="level panel">
-          <div>
-            <span class="panel-label">Cyber Level System</span>
-            <strong>Level 27</strong>
-          </div>
-          <div class="xp"><span style="--xp: 78%"></span></div>
-          <div class="level__stats">
-            <p><b>Recon Mastery</b><span>88%</span></p>
-            <p><b>Web Security</b><span>72%</span></p>
-            <p><b>Programming</b><span>81%</span></p>
-            <p><b>CTF Experience</b><span>76%</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ============ CONTACT ============ -->
+<section id="contact" data-section>
+  <div class="sec-head reveal"><span class="idx">[08]</span><h2 data-scramble>Contact</h2><i class="line"></i></div>
+  <div class="contact-grid">
+    <div class="c-left reveal">
+      <p class="c-lead">Open to internships, security collaborations, CTF teams and community projects. Say hi — I reply.</p>
+      <a class="c-row hud tilt" href="mailto:suryaganthan.r2024csecs@sece.ac.in"><svg class="i"><use href="#i-mail"/></svg><div><small>EMAIL</small><b>suryaganthan.r2024csecs@sece.ac.in</b></div></a>
+      <a class="c-row hud tilt" href="tel:+916381926572"><svg class="i"><use href="#i-phone"/></svg><div><small>PHONE</small><b>+91 63819 26572</b></div></a>
+      <a class="c-row hud tilt" href="https://www.linkedin.com/in/suryaganthan" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg><div><small>LINKEDIN</small><b>linkedin.com/in/suryaganthan</b></div></a>
+      <a class="c-row hud tilt" href="https://github.com/Suryaganthan-R" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg><div><small>GITHUB</small><b>github.com/Suryaganthan-R</b></div></a>
+      <a class="btn primary magnetic dl" href="assets/Suryaganthan_R_Resume.pdf" download><svg class="i"><use href="#i-download"/></svg> Download Resume (PDF)</a>
+    </div>
+    <form class="c-form hud reveal" id="contactForm">
+      <h3><svg class="i"><use href="#i-send"/></svg> Send a message</h3>
+      <label><span>// name</span><input name="name" required placeholder="Your name" /></label>
+      <label><span>// email</span><input name="email" type="email" required placeholder="you@domain.com" /></label>
+      <label><span>// message</span><textarea name="msg" rows="5" required placeholder="What would you like to talk about?"></textarea></label>
+      <button class="btn primary magnetic" type="submit"><svg class="i"><use href="#i-send"/></svg> Compose email</button>
+      <p class="fine">Opens your mail app with the message pre-filled (static site — nothing is stored).</p>
+    </form>
+  </div>
+</section>
+</main>
 
-    <section id="about" class="section">
-      <div class="section-heading">
-        <p class="kicker">INTELLIGENCE DOSSIER</p>
-        <h2>About</h2>
-      </div>
-      <div class="dossier panel">
-        <div class="dossier__id">
-          <img class="profile-photo" src="assets/suryaganthan-profile.jpeg" alt="Suryaganthan R">
-          <strong>Suryaganthan R</strong>
-          <span>RED TEAM CANDIDATE</span>
-        </div>
-        <div class="dossier__grid">
-          <p><span>Education</span>Sri Eshwar College of Engineering</p>
-          <p><span>Track</span>Cybersecurity Student</p>
-          <p><span>CGPA</span>8.09</p>
-          <p><span>Location</span>Coimbatore, India</p>
-          <p><span>Interests</span>Red Teaming, Reconnaissance, CTFs, Security Research</p>
-          <p><span>Mission</span>Building penetration testing discipline through labs, tooling, and consistent practice.</p>
-        </div>
-      </div>
-      <div class="intel-strip" aria-label="Focus areas">
-        <span>Penetration Testing</span>
-        <span>Red Teaming</span>
-        <span>Recon Automation</span>
-        <span>Security Research</span>
-        <span>SOC Analyst</span>
-      </div>
-    </section>
+<footer class="footer">
+  <div><span class="prompt">&gt;_</span> thango.exe — Suryaganthan R · B.E. CSE (CYS), Sri Eshwar College of Engineering</div>
+  <div class="foot-r"><span>Ethical hacking only.</span> <button id="toTop" type="button">↑ top</button></div>
+</footer>
 
-    <section id="skills" class="section">
-      <div class="section-heading">
-        <p class="kicker">UNLOCKABLE CAPABILITY TREE</p>
-        <h2>Skills</h2>
-      </div>
-      <div class="skill-tree">
-        <article class="skill-node panel"><span>01</span><h3>Reconnaissance</h3><div class="skill-tags"><em>OSINT</em><em>Subdomain Enum</em><em>Passive Recon</em></div></article>
-        <article class="skill-node panel"><span>02</span><h3>Web Security</h3><div class="skill-tags"><em>Burp Suite</em><em>OWASP</em><em>XSS · SQLi</em></div></article>
-        <article class="skill-node panel"><span>03</span><h3>Networking</h3><div class="skill-tags"><em>Nmap</em><em>Wireshark</em><em>TCP/IP</em></div></article>
-        <article class="skill-node panel"><span>04</span><h3>Programming</h3><div class="skill-tags"><em>Python</em><em>C / C++</em><em>JavaScript</em></div></article>
-        <article class="skill-node panel"><span>05</span><h3>Tool Development</h3><div class="skill-tags"><em>Automation</em><em>CLI Tools</em><em>Scripting</em></div></article>
-        <article class="skill-node panel"><span>06</span><h3>Vulnerability Assessment</h3><div class="skill-tags"><em>CVE Research</em><em>Metasploit</em><em>Reporting</em></div></article>
-      </div>
-    </section>
-
-    <section id="arsenal" class="section">
-      <div class="section-heading">
-        <p class="kicker">TECHNICAL ARSENAL</p>
-        <h2>Arsenal</h2>
-      </div>
-      <div class="arsenal-grid" id="arsenalGrid"></div>
-    </section>
-
-    <section id="missions" class="section">
-      <div class="section-heading">
-        <p class="kicker">ACTIVE OPERATIONS</p>
-        <h2>Projects</h2>
-      </div>
-      <div class="mission-grid" id="missionGrid"></div>
-    </section>
-
-    <section id="repositories" class="section">
-      <div class="section-heading">
-        <p class="kicker">GITHUB INVENTORY</p>
-        <h2>Repository</h2>
-      </div>
-      <div class="repo-panel panel">
-        <div>
-          <strong id="repoCount">Loading repositories</strong>
-          <span id="repoStatus">Fetching public GitHub repositories...</span>
-        </div>
-        <a id="repoProfileLink" href="https://github.com/Surya-RedOps" target="_blank" rel="noreferrer">Open GitHub Profile</a>
-      </div>
-      <div class="repo-grid" id="repoGrid" aria-live="polite"></div>
-    </section>
-
-    <section id="achievements" class="section">
-      <div class="section-heading">
-        <p class="kicker">FIELD UNLOCKS</p>
-        <h2>Achievements</h2>
-      </div>
-      <div class="badge-grid">
-        <span>TryHackMe 195+ Rooms</span>
-        <span>20+ Badges</span>
-        <span>0xC Guru Rank</span>
-        <span>SkillRack 1100+ Problems</span>
-        <span>LeetCode 80+ Problems</span>
-        <span>CodeChef 150+ Problems</span>
-        <span>Hackfest KPRIET First Prize</span>
-        <span>Creatathon Second Place</span>
-        <span>Freshathon Third Place</span>
-        <span>XploitX CTF Top 40</span>
-      </div>
-    </section>
-
-    <section id="certifications" class="section">
-      <div class="section-heading">
-        <p class="kicker">ACCESS CARDS</p>
-        <h2>Certifications & Internships</h2>
-      </div>
-      <div class="cert-layout">
-        <div class="access-cards">
-          <article class="access-card panel"><span>CERT</span><strong>Certified in Ethical Hacking</strong></article>
-          <article class="access-card panel"><span>CERT</span><strong>Certified in Cybersecurity for Leadership</strong></article>
-          <article class="access-card panel"><span>CERT</span><strong>Certified in Python</strong></article>
-          <article class="access-card panel"><span>CERT</span><strong>Certified in C and C++</strong></article>
-          <article class="access-card panel"><span>CERT</span><strong>Certified in JavaScript</strong></article>
-          <article class="access-card panel"><span>CERT</span><strong>Certified in Mastering DSA Using C and C++</strong></article>
-          <article class="access-card panel"><span>CERT</span><strong>Certified in Android Bug Bounty</strong></article>
-        </div>
-        <div class="timeline panel">
-          <h3>Internship Timeline</h3>
-          <p><span></span><b>Infoziant</b> Cyber Intern</p>
-          <p><span></span><b>Cybercrime Police</b> Cybersecurity Intern</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="leadership" class="section">
-      <div class="section-heading">
-        <p class="kicker">UNIT LEADERSHIP</p>
-        <h2>Leadership</h2>
-      </div>
-      <div class="leadership panel">
-        <div>
-          <strong>GDG-SECE On Campus</strong>
-          <span>Co-Lead - Cybersecurity</span>
-        </div>
-        <div>
-          <strong>WiCys SECE</strong>
-          <span>Technical Lead</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="section-heading">
-        <p class="kicker">SECURE COMMUNICATION TERMINAL</p>
-        <h2>Contact</h2>
-      </div>
-      <div class="contact panel">
-        <p>Open a secure channel for collaboration, internships, CTF teams, or security research discussions.</p>
-        <div class="contact__line">
-          <span>channel: encrypted</span>
-          <span>response: available</span>
-          <span>focus: cybersecurity</span>
-        </div>
-        <div class="contact__buttons">
-          <a href="https://github.com/Surya-RedOps" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="mailto:suryaganthan@example.com">Email</a>
-          <a href="https://tryhackme.com/" target="_blank" rel="noreferrer">TryHackMe</a>
-          <a href="assets/suryaganthan-r-resume.pdf" download>Download CV</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      Built by Suryaganthan R | Defending systems by understanding attackers.
-    </footer>
-  </main>
-
-  <div class="root-toast" id="rootToast" role="status" aria-live="polite">OPERATOR MODE UNLOCKED</div>
-  <script src="script.js"></script>
+<script src="js/background.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
