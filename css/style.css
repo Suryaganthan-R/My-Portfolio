@@ -401,3 +401,107 @@ section{position:relative;padding:96px 44px 40px;max-width:1380px;margin:0 auto}
   .reveal{opacity:1;transform:none;filter:none}
   html{scroll-behavior:auto}
 }
+
+/* =====================================================================
+   CYBERPUNK PASS — readability, neon icons, animated borders, glitch
+   ===================================================================== */
+:root{--a4-rgb:195,177,240;--a5-rgb:247,200,160}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+
+/* --- readability: text blocks get a soft frosted panel so the mesh never fights the words --- */
+.hero-desc,.about-text,.c-lead,.sec-head p,.hero-tag,.hero-real,.eyebrow,.ctf-note p{
+  background:rgba(20,21,26,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.hero-desc{padding:14px 18px;border-radius:0 10px 10px 0}
+.about-text{padding:18px 22px;border-radius:12px;border:1px solid var(--line)}
+.about-text p:last-of-type{margin-bottom:0}
+.c-lead{padding:12px 16px;border-radius:10px}
+.sec-head p{padding:4px 10px;border-radius:6px;width:auto}
+.hero-tag,.hero-real,.eyebrow{display:inline-flex;padding:2px 12px;border-radius:8px;width:fit-content}
+.hero-tag{margin-bottom:16px}
+.hero-left{display:flex;flex-direction:column;align-items:flex-start}
+.hero-title,.sec-head h2{text-shadow:0 2px 24px rgba(20,21,26,.9)}
+/* hovering text near the cursor: keep the cursor glow from washing out content */
+.cursor-glow{opacity:.75;mix-blend-mode:screen}
+
+/* --- scanlines + moving scan bar --- */
+body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+body::before{content:"";position:fixed;left:0;right:0;top:-20vh;height:18vh;z-index:9989;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(var(--a2-rgb),.045),transparent);animation:crt 7s linear infinite}
+@keyframes crt{to{top:110vh}}
+
+/* --- neon icons everywhere: colour-coded, glowing, breathing --- */
+.i{filter:drop-shadow(0 0 0 transparent)}
+.stat .i,.qcard .i:first-child,.panel h3 .i,.p-ico .i,.edu h3 .i,.ach h3 .i,.certs h3 .i,.c-row .i,.ctf-note .i,.flag-ico .i,.c-form h3 .i{
+  filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor);animation:iconBreath 3.2s ease-in-out infinite}
+@keyframes iconBreath{50%{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor);transform:translateY(-1.5px)}}
+.stat:nth-child(1) .i{color:var(--a1)}.stat:nth-child(2) .i{color:var(--a2)}.stat:nth-child(3) .i{color:var(--a3)}
+.stat:nth-child(4) .i{color:var(--a5)}.stat:nth-child(5) .i{color:var(--a4,#c3b1f0)}.stat:nth-child(6) .i{color:var(--a1)}
+.stat:nth-child(2) .i{animation-delay:-.5s}.stat:nth-child(3) .i{animation-delay:-1s}.stat:nth-child(4) .i{animation-delay:-1.5s}.stat:nth-child(5) .i{animation-delay:-2s}
+.qcard:nth-child(1) .i:first-child{color:var(--a1)}.qcard:nth-child(2) .i:first-child{color:var(--a2)}.qcard:nth-child(3) .i:first-child{color:var(--a3)}
+.qcard:nth-child(4) .i:first-child{color:var(--a5)}.qcard:nth-child(5) .i:first-child{color:#c3b1f0}
+.panel:nth-child(6n+1) h3 .i{color:var(--a1)}.panel:nth-child(6n+2) h3 .i{color:var(--a2)}.panel:nth-child(6n+3) h3 .i{color:var(--a3)}
+.panel:nth-child(6n+4) h3 .i{color:var(--a5)}.panel:nth-child(6n+5) h3 .i{color:#c3b1f0}.panel:nth-child(6n) h3 .i{color:var(--a1)}
+
+/* social icons: each its own neon colour, orbit ring, float, glitch-on-hover */
+.socials a{--ic:var(--a1);color:var(--ic);border-color:color-mix(in srgb,var(--ic) 55%,transparent);position:relative;
+  background:color-mix(in srgb,var(--ic) 9%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--ic) 28%,transparent),inset 0 0 12px color-mix(in srgb,var(--ic) 12%,transparent);
+  animation:socialFloat 3.6s ease-in-out infinite}
+.socials a:nth-child(1){--ic:#c3b1f0}.socials a:nth-child(2){--ic:var(--a2);animation-delay:-.7s}.socials a:nth-child(3){--ic:var(--a5);animation-delay:-1.4s}
+.socials a:nth-child(4){--ic:var(--a3);animation-delay:-2.1s}.socials a:nth-child(5){--ic:var(--a1);animation-delay:-2.8s}
+.socials a .i{filter:drop-shadow(0 0 5px var(--ic)) drop-shadow(0 0 12px var(--ic));transition:transform .35s var(--ease)}
+.socials a::after{content:"";position:absolute;inset:-5px;border-radius:14px;border:1px solid var(--ic);opacity:0;animation:ping 3.6s ease-out infinite}
+.socials a:nth-child(2)::after{animation-delay:-.7s}.socials a:nth-child(3)::after{animation-delay:-1.4s}.socials a:nth-child(4)::after{animation-delay:-2.1s}.socials a:nth-child(5)::after{animation-delay:-2.8s}
+.socials a:hover{color:#14151a;background:var(--ic);border-color:var(--ic);box-shadow:0 0 0 1px var(--ic),0 0 30px var(--ic),0 0 60px color-mix(in srgb,var(--ic) 45%,transparent);animation:socialFloat 3.6s ease-in-out infinite,shake .35s steps(2) 1}
+.socials a:hover .i{filter:none;transform:scale(1.18) rotate(-8deg)}
+@keyframes socialFloat{50%{transform:translateY(-5px)}}
+@keyframes ping{0%{opacity:.7;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes shake{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.socials a.magnetic{will-change:auto}
+
+/* --- animated neon border sweep on hover for every HUD card --- */
+.hud:hover{background:conic-gradient(from var(--ang),rgba(255,255,255,.08) 0deg,var(--a1) 55deg,rgba(255,255,255,.08) 120deg,rgba(255,255,255,.08) 200deg,var(--a2) 260deg,rgba(255,255,255,.08) 330deg);
+  animation:spinAng 3.2s linear infinite}
+@keyframes spinAng{to{--ang:360deg}}
+.hud.no-sweep:hover{animation:none}
+.term:hover,.boot-box:hover{animation:none}
+
+/* --- glitch bursts (JS toggles .burst) --- */
+.burst{animation:glitchShift .42s steps(2) 1}
+.burst.accent,.sec-head h2.burst{text-shadow:2px 0 var(--a2),-2px 0 var(--a3),0 0 26px rgba(var(--a1-rgb),.45)}
+@keyframes glitchShift{0%{transform:translate(0)}20%{transform:translate(-3px,1px) skewX(-4deg)}40%{transform:translate(3px,-1px) skewX(3deg)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,1px) skewX(-2deg)}100%{transform:none}}
+.glitch::before,.glitch::after{pointer-events:none}
+.burst.glitch::before{opacity:.85;color:var(--a2);clip-path:inset(0 0 55% 0);transform:translate(-4px,0)}
+.burst.glitch::after{opacity:.85;color:var(--a3);clip-path:inset(55% 0 0 0);transform:translate(4px,0)}
+
+/* --- neon headings, logo flicker, caret --- */
+.sec-head h2{text-shadow:0 0 18px rgba(var(--a1-rgb),.28),0 2px 24px rgba(20,21,26,.9)}
+.sec-head .idx{text-shadow:0 0 12px var(--a1)}
+.brand .prompt{animation:flicker 5s infinite;text-shadow:0 0 12px var(--a3)}
+.brand b{text-shadow:0 0 14px rgba(var(--a1-rgb),.7)}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.hero-title .caret{text-shadow:0 0 18px var(--a1)}
+.accent{animation:neonPulse 3.4s ease-in-out infinite}
+@keyframes neonPulse{50%{text-shadow:0 0 14px rgba(var(--a1-rgb),.35),0 0 60px rgba(var(--a1-rgb),.45)}}
+.w1,.w2,.w3{text-shadow:0 0 16px currentColor}
+.w1{animation:wordGlow 3s infinite}.w2{animation:wordGlow 3s -1s infinite}.w3{animation:wordGlow 3s -2s infinite}
+@keyframes wordGlow{50%{filter:brightness(1.25) drop-shadow(0 0 8px currentColor)}}
+
+/* --- HUD card detail: corner ticks + rolling data line --- */
+.qcard::after,.panel::after,.proj::after,.t-card::after{display:block}
+.stat b{text-shadow:0 0 14px rgba(var(--a2-rgb),.35)}
+.tag{box-shadow:inset 0 0 0 0 transparent}
+.tag:hover{box-shadow:0 0 18px rgba(var(--a1-rgb),.55),0 6px 18px rgba(var(--a1-rgb),.25)}
+.btn.primary{box-shadow:0 0 22px rgba(var(--a1-rgb),.35);animation:btnGlow 3s ease-in-out infinite}
+@keyframes btnGlow{50%{box-shadow:0 0 36px rgba(var(--a1-rgb),.6)}}
+.status{box-shadow:0 0 18px rgba(var(--a3-rgb),.25);text-shadow:0 0 8px var(--a3)}
+.corner{border-color:var(--a1);filter:drop-shadow(0 0 6px var(--a1));animation:cornerPulse 3s ease-in-out infinite}
+@keyframes cornerPulse{50%{opacity:.45}}
+.ticker-move span{text-shadow:0 0 10px rgba(var(--a2-rgb),.3)}
+.ticker-move .i{filter:drop-shadow(0 0 5px var(--a2))}
+.scan{box-shadow:0 0 26px var(--a1),0 0 60px rgba(var(--a1-rgb),.4)}
+.p-frame img{mix-blend-mode:normal}
+.p-frame::before{filter:none}
+.cert .badge,.date{text-shadow:0 0 10px currentColor}
+
+@media(prefers-reduced-motion:reduce){body::before{display:none}.socials a,.socials a::after{animation:none}}

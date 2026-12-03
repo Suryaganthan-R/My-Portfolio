@@ -52,7 +52,6 @@
   fill.style.transition = 'width .3s';
   $('#boot-skip').addEventListener('click', endBoot);
   addEventListener('keydown', e => { if (!bootDone && (e.key === 'Escape' || e.key === 'Enter')) endBoot(); });
-  runBoot();
 
   /* ---------- text scramble ---------- */
   const CH = '!<>-_\\/[]{}=+*^?#01';
@@ -279,4 +278,16 @@
     ki = e.key === K[ki] ? ki + 1 : (e.key === K[0] ? 1 : 0);
     if (ki === K.length) { ki = 0; const t = ['mint', 'sky', 'lavender', 'peach', 'rose']; let n = 0; const id = setInterval(() => { window.setTheme(t[n++ % t.length]); if (n > 9) clearInterval(id); }, 160); }
   });
+
+  /* ---------- periodic cyber glitch bursts ---------- */
+  if (!reduce) {
+    const targets = $$('.hero-title .glitch, .sec-head h2, .brand-name');
+    setInterval(() => {
+      const t = targets[(Math.random() * targets.length) | 0];
+      t.classList.add('burst'); setTimeout(() => t.classList.remove('burst'), 420);
+    }, 2600);
+  }
+
+  /* start last: everything above must be initialised before the hero starts */
+  runBoot();
 })();
